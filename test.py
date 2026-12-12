@@ -1,5 +1,6 @@
-import sys
 import os
+import sys
+
 
 def create_directory(name):
     """Creates a new directory if it doesn't exist."""
@@ -8,6 +9,7 @@ def create_directory(name):
         print(f"Directory '{name}' created successfully (or already exists).")
     except OSError as e:
         print(f"Error creating directory '{name}': {e}")
+
 
 def delete_file(name):
     """Deletes a file if it exists."""
@@ -20,6 +22,7 @@ def delete_file(name):
     except OSError as e:
         print(f"Error deleting file '{name}': {e}")
 
+
 def display_help():
     """Displays the help message for the CLI."""
     print("Usage: python main.py [command] [name]")
@@ -27,6 +30,7 @@ def display_help():
     print("  create <dir_name>  Create a new directory.")
     print("  delete <file_name> Delete a file.")
     print("  help               Show this help message.")
+
 
 if __name__ == "__main__":
     # sys.argv contains all command-line arguments
