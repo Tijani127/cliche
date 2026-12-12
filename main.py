@@ -1,6 +1,6 @@
 import os
-import sys
 import shutil
+import sys
 
 
 def display_help():
@@ -11,10 +11,12 @@ def display_help():
     print("     run   Run the project")
     print("     help  View this help message")
 
+
 def initProject(name):
     os.mkdir(name)
     shutil.copy("test.py", f"{name}/main.py")
     os.chdir(name)
+
 
 def runProject(name):
     os.system(f"python {name}/main.py")
@@ -30,7 +32,7 @@ if __name__ == "__main__":
                 initProject(sys.argv[2])
             else:
                 print("Error: Missing project name.")
-            
+
         elif command == "run":
             if len(sys.argv) > 2:
                 runProject(sys.argv[2])
