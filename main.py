@@ -1,6 +1,8 @@
 import os
 import shutil
+import subprocess
 import sys
+from pathlib import Path
 
 
 def display_help():
@@ -12,14 +14,15 @@ def display_help():
     print("     help  View this help message")
 
 
-def initProject(name):
-    os.mkdir(name)
-    shutil.copy("test.py", f"{name}/main.py")
+def init_project(name):
+    os.makedirs(name, exist_ok=True)
+    template_path = Path(__file__).parent / "template.py"
+    shutil.copy(template_path, Path(name) / "main.py")
     os.chdir(name)
 
 
-def runProject(name):
-    os.system(f"python {name}/main.py")
+def run_project(name):
+    subprocess.run([sys.executable, f"{name}/main.py"], check=False)
 
 
 if __name__ == "__main__":
@@ -29,13 +32,13 @@ if __name__ == "__main__":
         command = sys.argv[1]
         if command == "init":
             if len(sys.argv) > 2:
-                initProject(sys.argv[2])
+                init_project(sys.argv[2])
             else:
                 print("Error: Missing project name.")
 
         elif command == "run":
             if len(sys.argv) > 2:
-                runProject(sys.argv[2])
+                run_project(sys.argv[2])
             else:
                 print("Error: Missing project name.")
         elif command == "help":
